@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Synapse</title>
+  <script src="session.js"></script>
+  <link rel="icon" href="star.svg">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="synapse.css">
+  <link rel="stylesheet" href="launch.css">
+  <script defer src="launch.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="stage">
+    <button class="shade" aria-label="返回对话" type="button" tabindex="-1" hidden></button>
+    <nav aria-label="工作台" id="rail">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <h1 class="wordmark">Synapse</h1>
+        <button class="icon" id="collapse" aria-label="收起侧栏" title="收起侧栏"><svg aria-hidden="true"><use href="icons.svg#sidebar"/></svg></button>
+      </div>
+      <div class="rail-body">
+        <button id="find" aria-keyshortcuts="Control+k" aria-label="查找" disabled><svg aria-hidden="true"><use href="icons.svg#find"/></svg>查找<kbd>Ctrl K</kbd></button>
+        <button id="collection" disabled><svg aria-hidden="true"><use href="icons.svg#paper"/></svg>工作与成果</button>
+        <button id="rules" disabled><svg aria-hidden="true"><use href="icons.svg#memory"/></svg>约定</button>
+        <button id="drafts" hidden><svg aria-hidden="true"><use href="icons.svg#history"/></svg>未发草稿</button>
+        <section id="groups" hidden>
+          <div class="project-head">
+            <h2>项目</h2>
+            <button class="icon" id="create" aria-label="新建项目" title="新建项目"><svg aria-hidden="true"><use href="icons.svg#new"/></svg></button>
+          </div>
+          <div id="projects"></div>
+        </section>
+      </div>
+      <div class="rail-foot">
+        <div class="account-line"><button id="account" disabled><svg aria-hidden="true"><use href="icons.svg#link"/></svg><span>连接中</span></button></div>
+        <button id="more" aria-haspopup="menu" aria-expanded="false" disabled><svg aria-hidden="true"><use href="icons.svg#tune"/></svg>设置<svg aria-hidden="true"><use href="icons.svg#chevron"/></svg></button>
+      </div>
+    </nav>
+    <main>
+      <header class="toolbar">
+        <button class="icon" id="expand" aria-label="打开侧栏" title="打开侧栏"><svg aria-hidden="true"><use href="icons.svg#sidebar"/></svg></button>
+        <span class="wordmark" role="img" aria-label="Synapse"></span>
+        <span id="mode" hidden>模拟</span>
+        <button id="reopen" hidden><svg aria-hidden="true"><use href="icons.svg#panel"/></svg><span class="truncate"></span></button>
+      </header>
+      <div id="connection" role="status" hidden></div>
+      <section class="conversation" aria-label="对话">
+        <div class="messages" role="log" aria-label="对话记录" tabindex="0" hidden></div>
+        <figure aria-hidden="true"></figure>
+        <form>
+          <div id="background"></div>
+          <div id="work"></div>
+          <div id="proposal"></div>
+          <div id="pending" role="status"></div>
+          <div id="notice" role="status"></div>
+          <div id="unsaved" role="alert"></div>
+          <div class="compose">
+            <div id="choices"></div>
+            <textarea rows="1" placeholder="想聊点什么？" aria-label="输入消息" spellcheck="false" autofocus></textarea>
+            <div class="tools">
+              <button type="button" id="attach" disabled><svg aria-hidden="true"><use href="icons.svg#clip"/></svg>添加材料</button>
+              <button type="button" id="timing" disabled><svg aria-hidden="true"><use href="icons.svg#clock"/></svg>定时</button>
+              <span id="draft" role="status"></span>
+              <button class="send" aria-label="发送" title="发送  Enter，换行  Shift + Enter" disabled><svg aria-hidden="true"><use href="icons.svg#arrow"/></svg></button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+    <aside aria-label="稿件" id="reader" hidden>
+      <div role="separator" tabindex="0" aria-label="调整稿件宽度" aria-orientation="vertical" aria-valuemin="298" aria-controls="page" title="拖动调整宽度，双击恢复"></div>
+      <div class="document-head">
+        <svg aria-hidden="true"><use href="icons.svg#paper"/></svg>
+        <div><p id="folder" class="muted"></p><h2 id="filename"></h2></div>
+        <button class="icon" id="fold" aria-label="收起稿件" title="收起稿件"><svg aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+      </div>
+      <div id="page" tabindex="0"></div>
+      <div class="paper-actions">
+        <button id="read">稿件</button>
+        <button id="source">原文</button>
+        <button id="basis">依据</button>
+        <button id="download" disabled><svg aria-hidden="true"><use href="icons.svg#save"/></svg>另存为</button>
+      </div>
+    </aside>
+  </div>
+  <dialog aria-labelledby="title">
+    <div class="heading"><h2 id="title"></h2><button class="icon" id="dismiss" aria-label="关闭"><svg aria-hidden="true"><use href="icons.svg#close"/></svg></button></div>
+    <div id="details"></div>
+    <div id="problem" role="alert"></div>
+  </dialog>
+</body>
+</html>

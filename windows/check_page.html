@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>核对安装包 · Synapse</title>
+<style>
+body {margin:0; background:#faf9f6; color:#292924; font:16px/1.74 "Source Sans 3","Noto Sans SC","Segoe UI","Microsoft YaHei UI",sans-serif}
+main {max-width:576px; margin:clamp(24px,40vh - 176px,200px) auto 32px; padding:0 24px; overflow-wrap:anywhere; text-wrap:pretty}
+header,section {display:flex; align-items:center; gap:8px}
+h1 {margin:28px 0 4px; font-size:24px}
+p {margin:0}
+section {gap:12px; flex-wrap:wrap; margin:24px 0 12px; padding:20px; border:1px dashed #686862; border-radius:12px; background:#fffefa}
+button,summary {font:inherit; cursor:pointer; font-size:14px; font-weight:600; min-height:44px}
+button {border:1px solid transparent; border-radius:8px; background:#ac4127; color:#fffdf9; padding:8px 20px}
+button:hover {background:#a53c23}
+button:active {background:#292924}
+:focus-visible {outline:3px solid #a53c23; outline-offset:4px}
+div[role=status] {margin-bottom:20px}
+bdi {display:block}
+strong {display:block; font-weight:600}
+aside,section,details {font-size:14px; color:#686862}
+aside {text-wrap:balance}
+summary {line-height:44px; width:fit-content; color:#292924; margin:12px 0; border-radius:8px}
+summary:hover {text-decoration:underline}
+code {display:block; user-select:all; color:#292924; font:14px/1.6 Consolas,monospace; margin-bottom:8px}
+header span {display:none}
+@media (forced-colors:active) {
+  header img[alt="Synapse"] {display:none}
+  header span {display:block; font:24px Georgia,serif}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="$logo" width="36" height="36" alt="">
+    <img src="$wordmark" width="101" height="30" alt="Synapse">
+    <span>Synapse</span>
+  </header>
+  <h1>核对安装包</h1>
+  <p>文件只在本机读取，不上传、不运行。</p>
+  <section>
+    <button type="button" disabled>选择安装包</button>
+    <input type="file" accept=".exe" hidden>
+    或拖入 SynapseSetup.exe
+  </section>
+  <noscript>浏览器无法运行核对工具，请向交付者确认文件。</noscript>
+  <div role="status" aria-atomic="true">
+    <bdi></bdi>
+    <strong></strong>
+  </div>
+  <aside>安装包未签名。这里只核对文件是否一致，来源请另行确认。</aside>
+  <details>
+    <summary>查看核对依据</summary>
+    交付记录 · $size 字节 · SHA-256
+    <code>$sha256</code>
+    <div hidden>所选文件 · SHA-256<code></code></div>
+  </details>
+</main>
+<script>
+const input = document.querySelector('input');
+const button = document.querySelector('button');
+const result = document.querySelector('strong');
+const expected = document.querySelector('code').textContent;
+const actual = document.querySelector('details div code');
+let selection = 0;
+
+async function check(files) {
+  const current = ++selection;
+  const file = files.length === 1 ? files[0] : null;
+  document.querySelector('bdi').textContent = file ? file.name : '';
+  actual.parentElement.hidden = true;
+  if (!file) {
+    result.textContent = '请一次选择一个文件。';
+    return;
+  }
+  if (file.size !== $size) {
+    result.textContent = '文件大小不符，请先别安装。';
+    return;
+  }
+  if (!window.crypto?.subtle) {
+    result.textContent = '此浏览器无法核对，请用 Edge 或 Chrome 打开本页重试。';
+    return;
+  }
+  result.textContent = '正在核对…';
+  try {
+    const bytes = await file.arrayBuffer();
+    if (current !== selection) return;
+    const hash = await crypto.subtle.digest('SHA-256', bytes);
+    if (current !== selection) return;
+    const digest = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+    actual.textContent = digest;
+    actual.parentElement.hidden = false;
+    result.textContent = digest === expected ? '文件相符' : '文件不符，请先别安装。';
+  } catch {
+    if (current === selection) result.textContent = '无法核对，请重新选择文件或向交付者确认。';
+  }
+}
+button.disabled = false;
+button.onclick = () => input.click();
+input.onchange = () => {
+  if (input.files.length) check(input.files);
+  input.value = '';
+};
+document.ondragover = event => event.preventDefault();
+document.ondrop = event => {
+  event.preventDefault();
+  check(event.dataTransfer.files);
+};
+</script>
+</body>
+</html>

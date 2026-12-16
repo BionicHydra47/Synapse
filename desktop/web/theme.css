@@ -1,0 +1,92 @@
+@font-face {
+  font-family:"Source Sans 3";
+  src:url("fonts/source-sans-3-latin.woff2") format("woff2");
+  font-weight:200 900;
+  font-display:swap;
+  unicode-range:U+0020-007E, U+00A0-00B6, U+00B8-00FF, U+0131, U+0152-0153, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family:"Source Serif 4";
+  src:url("fonts/source-serif-4-latin.woff2") format("woff2");
+  font-weight:200 900;
+  font-display:swap;
+  unicode-range:U+0020-007E, U+00A0-00B6, U+00B8-00FF, U+0131, U+0152-0153, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family:"Source Serif 4";
+  src:url("fonts/source-serif-4-italic-latin.woff2") format("woff2");
+  font-weight:200 900;
+  font-style:italic;
+  font-display:swap;
+  unicode-range:U+0020-007E, U+00A0-00B6, U+00B8-00FF, U+0131, U+0152-0153, U+20AC, U+2122, U+2212;
+}
+:root {
+  --font-ui:"Source Sans 3","Noto Sans SC","Segoe UI","Microsoft YaHei UI",sans-serif;
+  --font-reading:"Source Serif 4","Noto Serif SC",Georgia,"Microsoft YaHei UI",serif;
+  --font-display:var(--font-reading);
+  --canvas:#faf9f6;
+  --etch-guide:#b2a991;
+  --etch-ink:#312f27;
+  --etch-red:#a43b23;
+  --etch-ink-dot:#2f3029;
+  --etch-node:#b1452a;
+  --surface:#fffefa;
+  --text:#292924;
+  --muted:#686862;
+  --accent:#ac4127;
+  --on-accent:#fffdf9;
+  --line:#dedcd5;
+  --warning:#8a500f;
+  --focus:#a53c23;
+  --rail:#f1f0eb;
+  --quiet:#efeee9;
+  --hover:#2422190c;
+  --highlight:#f7e3ce;
+  --space-unit:4px;
+  --radius-control:8px;
+  --radius-panel:12px;
+  --shadow-panel:0 2px 6px #47391b07, 0 16px 44px -12px #46351326;
+  --motion-fast:120ms;
+  --motion-panel:190ms;
+  --ease-out:cubic-bezier(.2,.75,.25,1);
+}
+:root[data-theme=ink] {
+  --canvas:#232421;
+  --etch-guide:#847968;
+  --etch-ink:#eee8d9;
+  --etch-red:#ef8564;
+  --etch-ink-dot:#f1f0ea;
+  --etch-node:#f69a7d;
+  --surface:#2d2e2b;
+  --text:#f1f0ea;
+  --muted:#bdbdb5;
+  --accent:#f69a7d;
+  --on-accent:#271711;
+  --line:#484943;
+  --warning:#ffc27f;
+  --focus:#f8a488;
+  --rail:#1e1f1c;
+  --quiet:#333430;
+  --hover:#fff7dd12;
+  --highlight:#61462e;
+  --shadow-panel:0 7px 40px #0003;
+}
+@media (forced-colors:active) {
+  :root, :root[data-theme=ink] {
+    --canvas:Canvas;
+    --etch-guide:GrayText;
+    --etch-ink:CanvasText;
+    --etch-red:LinkText;
+    --etch-ink-dot:CanvasText;
+    --etch-node:LinkText;
+    --surface:Canvas;
+    --text:CanvasText;
+    --muted:CanvasText;
+    --accent:LinkText;
+    --on-accent:Canvas;
+    --line:CanvasText;
+    --focus:Highlight;
+    --warning:CanvasText;
+    --shadow-panel:none;
+  }
+}

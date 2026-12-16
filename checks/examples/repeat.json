@@ -1,0 +1,8 @@
+{
+  "sample": "模拟服务提交报告",
+  "group": "演示组",
+  "conditions": "自造文件版本，全程仅观察一个模拟服务入口",
+  "before": {"report.md": "v1", "app/main.js": "v1"},
+  "after": {"report.md": "v2", "app/main.js": "v1"},
+  "receipts": {"complete": true, "requests": ["req-01", "req-02"]}
+}

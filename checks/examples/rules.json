@@ -1,0 +1,5 @@
+{
+  "version": "demo-1",
+  "allowed": ["report.md"],
+  "requests": 1
+}

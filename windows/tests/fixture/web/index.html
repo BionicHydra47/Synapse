@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>Synapse · 模拟握手</title>
+<style>body{font:22px 'Microsoft YaHei';margin:8%;color:#204937;background:#faf9f5}</style>
+<h1>Synapse</h1><p>正在核验窗口…</p>
+<script>
+const launch = location.hash.slice(1)
+history.replaceState(null, '', '/')
+fetch('/api/session', {
+  method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({launch})
+}).then(r => r.json()).then(r => {
+  if (r.ok) document.querySelector('p').textContent = '本机模拟握手成功 · 仅供安装与窗口测试'
+})
+</script></html>

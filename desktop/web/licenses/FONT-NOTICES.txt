@@ -1,0 +1,3 @@
+Embedded font copyright notices (original OFL files are unchanged):
+Source Sans 3 (3.052): Copyright 2023 Adobe (http://www.adobe.com/), with Reserved Font Name "Source".
+Source Serif 4 (4.004, Regular and Italic): Copyright 2014-2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name "Source".

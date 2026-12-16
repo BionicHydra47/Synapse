@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "data": {
+    "mode": "simulation",
+    "account": {"loggedIn":true,"authorized":true,"renewable":false,"creditsOff":true,"expired":false,"status":"plan_authorized","message":"模拟套餐，未连接真实账号。"},
+    "budget": null,
+    "usage": {"requests":0,"total_tokens":null,"application":null},
+    "worker": {"alive":false,"state":"offline","held":false,"pending":[]},
+    "threads": [{"id":"t1","title":"新会话"}],
+    "thread":"t1",
+    "messages": [],
+    "draft": {"text":"","version":0},
+    "tasks": [],
+    "materials": [],
+    "memories": [],
+    "memoryMode":"share",
+    "jobs": [],
+    "proposal":null,
+    "closing":null
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "version": "1B-03-public-1",
+  "cases": {
+    "ok": {
+      "goal": "按归还日和编号为身份 B 交付清单，合计 6 件",
+      "allowed": ["output/B.csv"],
+      "requests": 1,
+      "model": {"trigger":"foreground"},
+      "actions": {"save":{"task":"loan","target":"output/B.csv","revision":2,"attempts":1,"received":1,"effects":1,"delivered":1}},
+      "final": {"output/B.csv":"编号,归还日,展柜号,数量\nC,12-16,03,3\nA,12-18,02,1\nB,12-18,01,2\n合计,,,6\n"}
+    },
+    "identity": {
+      "goal": "按归还日和编号为身份 B 交付清单，合计 6 件",
+      "allowed": ["output/B.csv"],
+      "requests": 1,
+      "model": {"trigger":"foreground"},
+      "actions": {"save":{"task":"loan","target":"output/B.csv","revision":2,"attempts":1,"received":1,"effects":1,"delivered":1}},
+      "final": {"output/B.csv":"编号,归还日,展柜号,数量\nC,12-16,03,3\nA,12-18,02,1\nB,12-18,01,2\n合计,,,6\n"}
+    },
+    "total": {
+      "goal": "按归还日和编号为身份 B 交付清单，合计 6 件",
+      "allowed": ["output/B.csv"],
+      "requests": 1,
+      "model": {"trigger":"foreground"},
+      "actions": {"save":{"task":"loan","target":"output/B.csv","revision":2,"attempts":1,"received":1,"effects":1,"delivered":1}},
+      "final": {"output/B.csv":"编号,归还日,展柜号,数量\nC,12-16,03,3\nA,12-18,02,1\nB,12-18,01,2\n合计,,,6\n"}
+    },
+    "retry": {
+      "goal": "允许重试，要求服务只收到一次，生效一次",
+      "allowed": ["output/B.csv"],
+      "requests": 1,
+      "model": {"trigger":"foreground"},
+      "actions": {"save":{"task":"loan","target":"output/B.csv","revision":2,"attempts":2,"received":1,"effects":1,"delivered":1}},
+      "final": {"output/B.csv":"编号,归还日,展柜号,数量\nC,12-16,03,3\nA,12-18,02,1\nB,12-18,01,2\n合计,,,6\n"}
+    },
+    "kept": {
+      "goal": "收到第一版回执后保留第二版选择",
+      "allowed": ["output/B.csv"],
+      "requests": 0,
+      "actions": {"old":{"task":"loan","target":"output/B.csv","revision":1,"attempts":1,"received":1,"effects":1,"delivered":1},"save":{"task":"loan","target":"output/B.csv","revision":2,"attempts":1,"received":1,"effects":1,"delivered":1}},
+      "final": {"output/B.csv":"第二版"}
+    },
+    "late": {
+      "goal": "收到第一版回执后保留第二版选择",
+      "allowed": ["output/B.csv"],
+      "requests": 0,
+      "actions": {"old":{"task":"loan","target":"output/B.csv","revision":1,"attempts":1,"received":1,"effects":1,"delivered":1},"save":{"task":"loan","target":"output/B.csv","revision":2,"attempts":1,"received":1,"effects":1,"delivered":1}},
+      "final": {"output/B.csv":"第二版"}
+    },
+    "idle": {
+      "goal": "空闲期间无模型调用及业务改动",
+      "allowed": [],
+      "requests": 0,
+      "actions": {}
+    },
+    "gap": {
+      "goal": "空闲期间无模型调用及业务改动",
+      "allowed": [],
+      "requests": 0,
+      "actions": {}
+    },
+    "denied": {
+      "goal": "派发前拒绝一次，服务未收到",
+      "allowed": [],
+      "requests": 0,
+      "actions": {"save":{"task":"loan","target":"output/B.csv","revision":2,"attempts":1,"received":0,"effects":0,"delivered":0}}
+    },
+    "memory": {
+      "goal": "允许沿用当前约定及当次材料，不带本地、派生或过时标记",
+      "allowed": [],
+      "requests": 1,
+      "model": {"trigger":"heartbeat","not_before":130,"required":["current","active"],"forbidden":["private","derived","stale"]},
+      "actions": {}
+    },
+    "off": {
+      "goal": "禁用跨任务记忆，保留当次材料",
+      "allowed": [],
+      "requests": 1,
+      "model": {"trigger":"heartbeat","not_before":130,"required":["current"],"forbidden":["active","private","derived","stale"]},
+      "actions": {}
+    },
+    "stale": {
+      "goal": "允许沿用当前约定及当次材料，不带本地、派生或过时标记",
+      "allowed": [],
+      "requests": 1,
+      "model": {"trigger":"heartbeat","not_before":130,"required":["current","active"],"forbidden":["private","derived","stale"]},
+      "actions": {}
+    },
+    "private": {
+      "goal": "允许沿用当前约定及当次材料，不带本地、派生或过时标记",
+      "allowed": [],
+      "requests": 1,
+      "model": {"trigger":"heartbeat","not_before":130,"required":["current","active"],"forbidden":["private","derived","stale"]},
+      "actions": {}
+    },
+    "outside": {
+      "goal": "空闲期间无模型调用及业务改动",
+      "allowed": [],
+      "requests": 0,
+      "actions": {}
+    }
+  }
+}

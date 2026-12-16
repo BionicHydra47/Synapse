@@ -1,0 +1,79 @@
+#synapse-launch {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:var(--canvas);
+  color:var(--text);
+  user-select:none;
+  animation:synapse-out var(--opening-duration) ease-in-out both;
+}
+#synapse-launch .opening {
+  width:min(88vw, 900px);
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(24px, 5.5vw, 80px);
+}
+#synapse-launch .inscription {animation:synapse-release var(--opening-duration) ease-in-out both}
+#synapse-launch .confluence {
+  grid-area:1 / 2;
+  aspect-ratio:320/248;
+  transform-origin:top left;
+}
+#synapse-launch .engraving {
+  display:block; width:100%; height:auto; fill:none; stroke:none;
+  animation:synapse-register 420ms ease-out backwards;
+}
+#synapse-launch .filaments + .filaments {--lag:90ms}
+#synapse-launch .filaments path {
+  stroke-dasharray:1;
+  animation:synapse-join 1060ms cubic-bezier(.31,.62,.28,1) backwards;
+  animation-delay:calc(var(--lag, 0ms) + var(--strand) * 8ms);
+}
+#synapse-launch .junction {
+  transform-origin:155px 122px;
+  animation:synapse-meet 350ms var(--ease-out) 810ms backwards;
+}
+#synapse-launch [lang=en] {
+  font:430 clamp(36px,min(4.3vw,8vh),58px)/1.08 var(--font-display);
+  letter-spacing:-.043em;
+  animation:synapse-arrive 530ms var(--ease-out) 60ms backwards;
+}
+#synapse-launch [lang=en] span {display:block}
+#synapse-launch em {font-style:italic; color:var(--etch-red)}
+#synapse-launch [lang=zh-CN] {
+  margin-top:clamp(14px,2.8vh,24px);
+  font:400 clamp(14px,1.26vw,17px)/1.75 var(--font-ui);
+  color:var(--muted);
+  text-wrap:balance;
+  animation:synapse-arrive 510ms var(--ease-out) 225ms backwards;
+}
+@media (max-width:760px) {
+  #synapse-launch .opening {
+    grid-template-columns:100%;
+    justify-items:center;
+    gap:clamp(12px,4vh,36px);
+    text-align:center;
+  }
+  #synapse-launch .confluence {grid-area:auto; width:min(62vw,31vh,268px)}
+  #synapse-launch [lang=en] {font-size:clamp(24px,min(9.6vw,8vh),46px)}
+  #synapse-launch [lang=zh-CN] {margin-top:clamp(8px,2.5vh,20px)}
+  #synapse-launch [lang=zh-CN] span {display:block}
+}
+@keyframes synapse-register {from {opacity:.45}}
+@keyframes synapse-arrive {from {opacity:.15;transform:translateY(5px)}}
+@keyframes synapse-join {from {stroke-dashoffset:.96}}
+@keyframes synapse-meet {from {transform:scale(.25);opacity:0}}
+@keyframes synapse-release {
+  0%,77% {opacity:1}
+  89%,100% {opacity:0}
+}
+@keyframes synapse-out {
+  0%,86% {opacity:1}
+  to {opacity:0}
+}
+#synapse-launch:not(.playing),
+#synapse-launch:not(.playing) * {animation-play-state:paused}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <style>
+    g { stroke-width:11; stroke-linecap:round; stroke-linejoin:round }
+    circle { stroke-width:13 }
+    @media (max-width:36px) { .middle { display:none } g { stroke-width:13 } }
+    @media (max-width:26px) {
+      g { stroke-width:18 }
+      .middle, .second { display:none }
+      circle { r:30px; stroke-width:12 }
+    }
+    @media (max-width:19px) {
+      g { stroke-width:21 }
+      circle { r:37px; stroke-width:18 }
+    }
+    @media (forced-colors:active) {
+      g { stroke:CanvasText }
+      circle { fill:LinkText; stroke:Canvas }
+    }
+  </style>
+  <g stroke="#eee8d9" transform="translate(0 36)">
+    <path d="M25 153C125 114 209 247 261 54C278 19 241 -31 155 122"/>
+    <path class="middle" d="M25 153C95 69 242 156 261 54C315 15 213 0 155 122"/>
+    <path class="second" d="M25 153C64 24 275 65 261 54C315 12 184 30 155 122"/>
+    <path d="M25 153C34 -21 308 -26 261 54C278 8 156 61 155 122"/>
+  </g>
+  <g stroke="#ef8564" transform="translate(0 36)">
+    <path d="M294 80C198 116 91 3 59 188C21 238 106 250 155 122"/>
+    <path class="middle" d="M294 80C226 154 73 78 59 188C5 255 133 206 155 122"/>
+    <path class="second" d="M294 80C255 193 54 153 59 188C5 271 159 162 155 122"/>
+    <path d="M294 80C283 231 36 228 59 188C21 288 186 118 155 122"/>
+  </g>
+  <circle cx="155" cy="158" r="27" fill="#f69a7d" stroke="#232421"/>
+</svg>

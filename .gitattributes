@@ -1,0 +1,9 @@
+/.gitattributes text eol=lf
+/README.md text eol=lf
+/.gitignore text eol=lf
+/create_workspace.py text eol=lf
+/workspace/** text eol=lf
+/plan/** text eol=lf
+/runtime/** text eol=lf
+/checks/** text eol=lf
+/Slogan.txt -text
