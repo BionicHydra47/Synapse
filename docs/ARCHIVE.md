@@ -67,4 +67,4 @@ python -X utf8 -B windows/build.py --help
 
 实际构建请用干净的 Git 工作树，只需有快照本身的提交，不需要原开发历史。直接解压的源码 ZIP 缺少 Git 信息，无法按此流程构建。[构建脚本](<../windows/build.py>)从 Git 读取已提交的源码，按固定路径查找 Visual Studio 2022 Community 的 Roslyn 和 .NET Framework 4.8 工具链。另需准备 Python、Node.js、WebView2 的三个离线包，版本和校验值见[依赖清单](<../windows/build.py#L13-L23>)。用 `--cache` 指向缓存目录，`--output` 指向尚不存在的新目录。运行桌面版还需要 WebView2 Runtime。
 
-界面字体和图标的[第三方声明](<../desktop/web/licenses/>)随源码保留。此快照没有新增项目级开源许可证。
+界面字体和图标的[第三方声明](<../desktop/web/licenses/>)随源码保留。项目原创代码与文档按 [MIT 许可证](<../LICENSE>) 发布；第三方资产仍按各自许可证分发。
